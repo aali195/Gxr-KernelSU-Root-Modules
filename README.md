@@ -11,27 +11,29 @@ https://github.com/chronocrow/Gxr-KernelSU-Root-Modules
 ```
 
 In the Manager: **Modules -> Sources -> Add source**. Sources installation
-requires KernelSU GXR 1.0.6 or later. You can also install the ZIP from a
-module's GitHub release.
+requires KernelSU GXR 1.0.6 or later. You can also install a module ZIP from
+GitHub Releases.
 
-Installed modules are disabled. Enable a module, then use the Manager's
-documented soft restart to fully enable it.
+Modules install disabled. Enable one, then run the Manager's soft restart.
 
 ### Updates
 
-Each module carries its own `updateJson` feed, so the Manager offers updates per
-module; you do not need to download a ZIP for every release.
+Each module has its own `updateJson` feed, so the Manager offers updates from
+the module page. You do not need to download a ZIP for every release.
 
-The 0.2.6 / 0.2.0 ZIPs were published before the feed existed. Install
-`0.2.7` / `0.2.1` once after they are released, then later versions arrive
-through the Manager. The source catalogue is generated from the release feeds,
-so a module appears in Sources after its first tagged release.
+Earlier 0.2.6 and 0.2.0 ZIPs predate the feed. After the 0.2.7 / 0.2.1 releases
+are published, install those ZIPs once. Later versions arrive through the
+Manager. The source catalogue is generated from the release feeds, so a module
+appears in Sources after its first tagged release.
 
 ## Modules
 
-Module notes: [Galaxy XR black floor](modules/blackfloor/README.md) and
-[Galaxy XR eye tracking at 60 Hz](modules/eye60/README.md). Both restart a
-system service during activation; read the module notes first.
+Module notes:
+
+- [Galaxy XR black floor](modules/blackfloor/README.md)
+- [Galaxy XR eye tracking at 60 Hz](modules/eye60/README.md)
+
+Both restart a system service during activation. Read the module notes first.
 
 Released versions are generated from the update feeds:
 
@@ -41,11 +43,10 @@ No modules published yet.
 
 ## Safety
 
-- Packages install disabled; activation is a separate action.
-- Packages are strict GXR packages with checksums and verified rollback
-  reporting.
+- Packages install disabled. Activation is separate.
+- Packages use the strict GXR layout, checksums and rollback checks.
 - Firmware-specific offsets and checks are the module's responsibility.
-- No original system files, partitions, firmware or boot images are modified.
+- No original system file, partition, firmware image or boot image is modified.
 - Read each module's README before enabling it.
 
 ## Development
@@ -64,9 +65,8 @@ python -m tools.check
 ```
 
 See `modules/README.md` for the module layout, new-module steps and the strict
-package contract. New modules use the `gxr_<slug>` ID convention; existing
-`gxr-<slug>` IDs are accepted so module identity stays stable across this
-repository's migration.
+package contract. New modules use `gxr_<slug>` IDs. Existing `gxr-<slug>` IDs are
+accepted so module identity stays stable across the migration.
 
 ### Release and updates
 
@@ -74,16 +74,18 @@ The Manager reads `modules.json` / `modules-experimental.json`, then each
 module's `updateJson` (`version`, `versionCode`, `zipUrl`, `sha256`). A higher
 `versionCode` is offered as an update.
 
-Tagging a module runs the release workflow, which builds and verifies the ZIP,
-publishes the GitHub release, writes `updates/<slug>.json`, and regenerates the
-catalogues:
+Tagging a module runs the release workflow. It builds the ZIP, verifies the
+uploaded asset, publishes the GitHub release, writes `updates/<slug>.json` and
+regenerates the catalogues:
 
 ```sh
 git tag <slug>/v<version>
 git push origin <slug>/v<version>
 ```
 
-Release tags only identify GitHub releases; the Manager uses the feed.
+The workflow writes the feed from the verified asset. Do not commit a feed
+before its release. Release tags only identify GitHub releases. The Manager uses
+the feed.
 
 ## Repository layout
 

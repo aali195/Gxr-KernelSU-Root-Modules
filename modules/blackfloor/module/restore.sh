@@ -9,7 +9,7 @@ MODDIR=${0%/*}
 mkdir -p "$STATE" 2>/dev/null || true
 : >>"$LOG" 2>/dev/null || true
 
-# Serialize with apply.sh. If an apply is in flight, wait for it to finish; the
+# Serialize with apply.sh. If an apply is in flight, wait for it to finish. The
 # disable marker written by action.sh makes that apply abort at its next check.
 if ! take_lock; then
   i=0

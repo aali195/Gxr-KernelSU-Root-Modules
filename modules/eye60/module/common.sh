@@ -56,8 +56,8 @@ cfg_state() {
 
 make_edit() {
   # Writes $WORK/new.txt: the stock config with the six eye-camera rate values
-  # set to $RATE. Fails unless exactly those six lines changed; exposure, gain
-  # and LED lines are never touched.
+  # set to $RATE. Fails unless those six lines changed. Exposure, gain and LED
+  # lines are never touched.
   src=$(stock_src)
   [ -s "$src" ] || { say "no stock config at $src"; return 1; }
   mkdir -p "$WORK" 2>/dev/null || return 1

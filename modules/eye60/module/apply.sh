@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Sets the eye cameras to 60 fps once per boot and restarts the camera provider
-# and perception host. The provider reads the config copy in /data; init
+# and perception host. The provider reads the config copy in /data. Init
 # rewrites it from the untouched /vendor original on every boot (qvrd_vndr.rc).
 set -eu
 MODDIR=${0%/*}

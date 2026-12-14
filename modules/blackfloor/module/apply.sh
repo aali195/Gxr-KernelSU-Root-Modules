@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # Applies the IGC dither patch once per boot and restarts the composer. The
-# persist copies are read by the display driver; init rewrites them from the
+# persist copies are read by the display driver. Init rewrites them from the
 # untouched EFS originals on every boot (android.hardware.perceptionhost.rc).
 set -eu
 MODDIR=${0%/*}

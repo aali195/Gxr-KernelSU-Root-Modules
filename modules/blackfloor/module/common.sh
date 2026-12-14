@@ -47,7 +47,7 @@ file_state() {
 
 restore_stock() {
   # Copy the untouched EFS originals over persist and verify. Does not restart
-  # the composer; the caller decides whether a live reload is needed.
+  # the composer. The caller decides whether a live reload is needed.
   for n in $NAMES; do
     [ -s "$EFS/$n" ] || { say "no $EFS/$n: cannot restore"; return 1; }
     cat "$EFS/$n" >"$PERSIST/$n" || { say "could not write $PERSIST/$n"; return 1; }

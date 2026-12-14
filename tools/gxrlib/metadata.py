@@ -119,7 +119,7 @@ def validate_module(repo: Repo, module: Module) -> list[str]:
     errors: list[str] = []
     if MODULE_ID_RE.fullmatch(module.id) is None:
         errors.append(f"{module.slug}: id must match gxr[-_][a-z0-9_-]+")
-    # New modules use gxr_<slug_underscores>; the hyphen form is kept so an
+    # New modules use gxr_<slug_underscores>. The hyphen form is kept so an
     # existing module ID can stay stable across a repository migration.
     expected_ids = {slug_to_id(module.slug), f"gxr-{module.slug}"}
     if module.id not in expected_ids:
